@@ -1744,110 +1744,6 @@
     <div class="loader-text">ClayCharmHub</div>
   </div>
 
-  <div id="auth-overlay">
-    <div class="auth-card" id="login-card">
-      <h2 class="auth-title">Welcome Back</h2>
-      <p class="auth-subtitle">Log in to enter your creative paradise</p>
-      <form id="login-form">
-        <div class="auth-form-group">
-          <i class="fa-solid fa-user"></i>
-          <input type="text" id="login-identifier" placeholder="Username or Phone Number" required autocomplete="username">
-        </div>
-        <div class="auth-form-group">
-          <i class="fa-solid fa-lock"></i>
-          <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
-          <div class="auth-error-msg" id="login-error">Invalid credentials. Please try again!</div>
-        </div>
-        <button type="submit" class="auth-btn">Log In</button>
-      </form>
-      <p class="auth-switch-text">Don't have an account? <span id="switch-to-signup">Sign Up</span></p>
-    </div>
-
-    <div class="auth-card" id="signup-card" style="display: none;">
-      <h2 class="auth-title">Create Account</h2>
-      <p class="auth-subtitle">Join us to explore tiny premium charms</p>
-      <form id="signup-form">
-        <div class="auth-form-group">
-          <i class="fa-solid fa-user-plus"></i>
-          <input type="text" id="signup-identifier" placeholder="Choose Username or Phone" required>
-          <div class="auth-error-msg" id="signup-username-error">This username/phone already exists.</div>
-        </div>
-        <div class="auth-form-group">
-          <i class="fa-solid fa-lock"></i>
-          <input type="password" id="signup-password" placeholder="Password" required minlength="6">
-        </div>
-        <div class="auth-form-group">
-          <i class="fa-solid fa-shield-heart"></i>
-          <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
-          <div class="auth-error-msg" id="signup-password-error">Passwords do not match!</div>
-        </div>
-        <button type="submit" class="auth-btn">Create Account</button>
-      </form>
-      <p class="auth-switch-text">Already have an account? <span id="switch-to-login">Log In</span></p>
-    </div>
-
-    <div class="auth-card" id="welcome-setup-card" style="display: none;">
-      <h2 class="auth-title">Let's Connect!</h2>
-      <p class="auth-subtitle">Welcome! Please enter your real name to personalize your experience.</p>
-      <form id="welcome-setup-form">
-        <div class="auth-form-group">
-          <i class="fa-solid fa-signature"></i>
-          <input type="text" id="setup-display-name" placeholder="Your Name (e.g., Aryan)" required>
-        </div>
-        <button type="submit" class="auth-btn">Continue to Hub</button>
-      </form>
-    </div>
-  </div>
-
-
-  <section id="admin-panel" aria-label="ClayCharmHub admin dashboard">
-    <div class="admin-shell">
-      <div class="admin-topbar">
-        <div class="admin-brand"><i class="fa-solid fa-wand-magic-sparkles"></i> ClayCharmHub Admin</div>
-        <button class="admin-logout" id="admin-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
-      </div>
-      <div class="admin-heading">
-        <h1>Dashboard Overview</h1>
-        <p>Monitor registered customers and the products getting the most attention.</p>
-      </div>
-      <div class="admin-stats">
-        <div class="admin-stat"><span>Registered users</span><strong id="admin-total-users">0</strong></div>
-        <div class="admin-stat"><span>Product views</span><strong id="admin-total-views">0</strong></div>
-        <div class="admin-stat"><span>Cart additions</span><strong id="admin-total-cart-adds">0</strong></div>
-        <div class="admin-stat"><span>Tracked products</span><strong id="admin-tracked-products">0</strong></div>
-      </div>
-      <div class="admin-panels">
-        <div class="admin-panel-card">
-          <h2><i class="fa-solid fa-users"></i> Registered Users</h2>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead><tr><th>Name</th><th>Username / Phone</th><th>Joined</th><th>Last login</th><th>Login count</th></tr></thead>
-              <tbody id="admin-users-body"></tbody>
-            </table>
-          </div>
-          <p class="admin-empty" id="admin-no-users" style="display:none">No registered users found on this browser.</p>
-        </div>
-        <div class="admin-panel-card">
-          <h2><i class="fa-solid fa-chart-line"></i> Top Products</h2>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead><tr><th>Product</th><th>Product ID</th><th>Views</th><th>Added to cart</th></tr></thead>
-              <tbody id="admin-products-body"></tbody>
-            </table>
-          </div>
-          <p class="admin-empty" id="admin-no-products" style="display:none">No product activity tracked yet. Views and cart additions will appear here.</p>
-          <p class="admin-refresh-note">Top products are ranked by product image views. Cart additions are shown as a separate engagement metric.</p>
-        </div>
-        <div class="admin-panel-card">
-          <h2><i class="fa-solid fa-comments"></i> Feedback Moderation</h2>
-          <p class="admin-refresh-note">Review each submission. Only approved feedback is visible on the public website.</p>
-          <div id="admin-feedback-list" class="admin-feedback-list"></div>
-          <p class="admin-empty" id="admin-no-feedback" style="display:none">No feedback submitted yet.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <div class="sparkle-follower" id="pointer-sparkle"></div>
 
   <nav class="navbar">
@@ -1868,21 +1764,6 @@
           <i class="fa-solid fa-cart-shopping"></i> Cart
           <span class="cart-badge" id="global-badge-count">0</span>
         </button>
-      </li>
-      <li class="profile-nav-item">
-        <button class="profile-trigger-btn" id="profile-dropdown-btn">
-          <i class="fa-solid fa-circle-user"></i>
-          <span id="nav-user-greeting">Profile</span>
-        </button>
-        <div class="profile-dropdown-menu" id="profile-dropdown-content">
-          <div class="profile-info-block">
-            <div class="profile-info-name" id="dropdown-display-name">Guest User</div>
-            <div class="profile-info-user" id="dropdown-username">@username</div>
-          </div>
-          <button class="logout-action-btn" id="logout-btn">
-            <i class="fa-solid fa-right-from-bracket"></i> Log Out
-          </button>
-        </div>
       </li>
     </ul>
   </nav>
@@ -2305,7 +2186,7 @@
         <input type="text" id="feedback-name" placeholder="Your name" maxlength="50" required>
         <textarea id="feedback-message" placeholder="Tell us about your experience..." maxlength="600" required></textarea>
         <button class="feedback-submit" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Feedback</button>
-        <p class="feedback-note">Feedback is reviewed by our team before it appears publicly.</p>
+        <p class="feedback-note">Your feedback appears publicly as soon as you submit it.</p>
         <p class="feedback-note" id="feedback-form-status" role="status"></p>
       </form>
       <div class="feedback-list-card">
@@ -2477,208 +2358,96 @@ function sendToWhatsApp(event) {
         card.append(name, message, date); container.appendChild(card);
       });
     }
-    function renderAdminFeedback() {
-      const container = document.getElementById('admin-feedback-list');
+    let currentSession = null;
+
+    function renderPublicFeedback() {
+      const container = document.getElementById('public-feedback-list');
       if (!container) return;
-      const entries = getFeedbackEntries();
+      const entries = getFeedbackEntries().slice().reverse();
       container.innerHTML = '';
-      document.getElementById('admin-no-feedback').style.display = entries.length ? 'none' : 'block';
-      entries.slice().reverse().forEach(item => {
-        const card = document.createElement('div'); card.className = 'admin-feedback-item';
+      if (!entries.length) {
+        const empty = document.createElement('p');
+        empty.className = 'admin-empty';
+        empty.textContent = 'No feedback yet. Be the first to share your experience!';
+        container.appendChild(empty);
+        return;
+      }
+      entries.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'feedback-item';
         const heading = document.createElement('strong');
-        heading.textContent = `${item.name || 'Customer'} · ${item.status || 'pending'}`;
-        const meta = document.createElement('small'); meta.textContent = ` ${item.username ? '(@' + item.username + ') · ' : '· '}${item.createdAt ? new Date(item.createdAt).toLocaleString() : ''}`;
-        const message = document.createElement('p'); message.textContent = item.message;
-        card.append(heading, meta, message);
-        if (item.status === 'pending') {
-          const actions = document.createElement('div'); actions.className = 'admin-feedback-actions';
-          const approve = document.createElement('button'); approve.className = 'feedback-approve'; approve.textContent = 'Approve';
-          approve.addEventListener('click', () => updateFeedbackStatus(item.id, 'approved'));
-          const reject = document.createElement('button'); reject.className = 'feedback-reject'; reject.textContent = 'Reject';
-          reject.addEventListener('click', () => updateFeedbackStatus(item.id, 'rejected'));
-          actions.append(approve, reject); card.appendChild(actions);
-        }
+        heading.textContent = item.name || 'Customer';
+        const message = document.createElement('p');
+        message.textContent = item.message;
+        const date = document.createElement('small');
+        date.textContent = item.createdAt ? new Date(item.createdAt).toLocaleString() : '';
+        card.append(heading, message, date);
         container.appendChild(card);
       });
     }
-    function updateFeedbackStatus(id, status) {
-      const entries = getFeedbackEntries();
-      const item = entries.find(entry => entry.id === id);
-      if (item) { item.status = status; item.reviewedAt = new Date().toISOString(); saveFeedbackEntries(entries); }
-      renderAdminFeedback(); renderPublicFeedback();
+
+    const FEEDBACK_COOLDOWN_MS = 5 * 60 * 1000;
+    const FEEDBACK_LAST_SUBMISSION_KEY = 'site_feedback_last_submission';
+    const feedbackForm = document.getElementById('public-feedback-form');
+    const feedbackSubmitButton = feedbackForm.querySelector('.feedback-submit');
+    const feedbackStatus = document.getElementById('feedback-form-status');
+
+    function getFeedbackCooldownRemaining() {
+      const lastSubmission = Number(localStorage.getItem(FEEDBACK_LAST_SUBMISSION_KEY) || 0);
+      return Math.max(0, FEEDBACK_COOLDOWN_MS - (Date.now() - lastSubmission));
     }
 
-    function showAdminPanel() {
-      document.getElementById('auth-overlay').style.display = 'none';
-      document.getElementById('admin-panel').style.display = 'block';
-      document.body.style.overflow = 'auto';
-      renderAdminDashboard();
+    function updateFeedbackCooldownUI() {
+      const remaining = getFeedbackCooldownRemaining();
+      if (remaining > 0) {
+        const totalSeconds = Math.ceil(remaining / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        feedbackSubmitButton.disabled = true;
+        feedbackSubmitButton.textContent = `Please wait ${minutes}:${String(seconds).padStart(2, '0')}`;
+        feedbackStatus.textContent = 'To prevent spam, you can submit another feedback after the 5-minute cooldown.';
+      } else {
+        feedbackSubmitButton.disabled = false;
+        feedbackSubmitButton.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Feedback';
+        if (feedbackStatus.textContent.includes('prevent spam')) feedbackStatus.textContent = '';
+      }
     }
-    function renderAdminDashboard() {
-      const users = getUsersDatabase();
-      const userRows = Object.entries(users).filter(([key]) => key !== 'admin');
-      document.getElementById('admin-total-users').textContent = userRows.length;
-      const usersBody = document.getElementById('admin-users-body');
-      usersBody.innerHTML = '';
-      userRows.sort((a,b) => (b[1].lastLoginAt || '').localeCompare(a[1].lastLoginAt || ''));
-      userRows.forEach(([username, user]) => {
-        const row = document.createElement('tr');
-        const values = [
-          user.displayName || '—', username,
-          user.createdAt ? new Date(user.createdAt).toLocaleString() : 'Existing account',
-          user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'Not recorded',
-          user.loginCount || 0
-        ];
-        values.forEach(value => { const cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell); });
-        usersBody.appendChild(row);
-      });
-      document.getElementById('admin-no-users').style.display = userRows.length ? 'none' : 'block';
-
-      const analytics = Object.entries(getProductAnalytics());
-      const totalViews = analytics.reduce((sum, [, item]) => sum + (item.views || 0), 0);
-      const totalCartAdds = analytics.reduce((sum, [, item]) => sum + (item.cartAdds || 0), 0);
-      document.getElementById('admin-total-views').textContent = totalViews;
-      document.getElementById('admin-total-cart-adds').textContent = totalCartAdds;
-      document.getElementById('admin-tracked-products').textContent = analytics.length;
-      analytics.sort((a,b) => (b[1].views || 0) - (a[1].views || 0));
-      const productsBody = document.getElementById('admin-products-body');
-      productsBody.innerHTML = '';
-      analytics.forEach(([id, item]) => {
-        const row = document.createElement('tr');
-        const productCell = document.createElement('td');
-        const productWrap = document.createElement('div');
-        productWrap.className = 'admin-product';
-        if (item.image) {
-          const img = document.createElement('img'); img.src = item.image; img.alt = ''; productWrap.appendChild(img);
-        }
-        const name = document.createElement('span'); name.textContent = item.title || id; productWrap.appendChild(name);
-        productCell.appendChild(productWrap); row.appendChild(productCell);
-        [id, item.views || 0, item.cartAdds || 0].forEach(value => {
-          const cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell);
-        });
-        productsBody.appendChild(row);
-      });
-      document.getElementById('admin-no-products').style.display = analytics.length ? 'none' : 'block';
-      renderAdminFeedback();
-    }
-
-    let currentSession = localStorage.getItem('current_session_user') || null;
 
     renderPublicFeedback();
-    document.getElementById('public-feedback-form').addEventListener('submit', function(event) {
+    updateFeedbackCooldownUI();
+    const feedbackCooldownInterval = setInterval(updateFeedbackCooldownUI, 1000);
+
+    feedbackForm.addEventListener('submit', function(event) {
       event.preventDefault();
-      const status = document.getElementById('feedback-form-status');
-      if (!currentSession || !getUsersDatabase()[currentSession]) {
-        status.textContent = 'Please log in to submit feedback.';
+      const remaining = getFeedbackCooldownRemaining();
+      if (remaining > 0) {
+        updateFeedbackCooldownUI();
         return;
       }
+
       const name = document.getElementById('feedback-name').value.trim();
       const message = document.getElementById('feedback-message').value.trim();
-      if (!name || !message) { status.textContent = 'Please fill in both fields.'; return; }
+      if (!name || !message) {
+        feedbackStatus.textContent = 'Please enter your name and feedback.';
+        return;
+      }
+
       const entries = getFeedbackEntries();
-      entries.push({ id: 'fb_' + Date.now() + '_' + Math.random().toString(36).slice(2,8), username: currentSession, name, message, status: 'pending', createdAt: new Date().toISOString() });
+      entries.push({
+        id: 'fb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+        name,
+        message,
+        createdAt: new Date().toISOString()
+      });
       saveFeedbackEntries(entries);
+      localStorage.setItem(FEEDBACK_LAST_SUBMISSION_KEY, String(Date.now()));
+      renderPublicFeedback();
       this.reset();
-      status.textContent = 'Thanks! Your feedback has been submitted for admin review.';
+      updateFeedbackCooldownUI();
+      feedbackStatus.textContent = 'Thank you! Your feedback is now visible. You can submit your next feedback in 5 minutes.';
     });
 
-    const authOverlay = document.getElementById('auth-overlay');
-    const loginCard = document.getElementById('login-card');
-    const signupCard = document.getElementById('signup-card');
-    const welcomeCard = document.getElementById('welcome-setup-card');
-
-    document.getElementById('switch-to-signup').addEventListener('click', () => {
-      loginCard.style.display = 'none';
-      signupCard.style.display = 'block';
-    });
-    document.getElementById('switch-to-login').addEventListener('click', () => {
-      signupCard.style.display = 'none';
-      loginCard.style.display = 'block';
-    });
-
-    document.getElementById('signup-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const identifier = document.getElementById('signup-identifier').value.trim().toLowerCase();
-      const pass = document.getElementById('signup-password').value;
-      const confirmPass = document.getElementById('signup-confirm-password').value;
-
-      document.getElementById('signup-username-error').style.display = 'none';
-      document.getElementById('signup-password-error').style.display = 'none';
-
-      if (pass !== confirmPass) {
-        document.getElementById('signup-password-error').style.display = 'block';
-        return;
-      }
-
-      const db = getUsersDatabase();
-      if (db[identifier]) {
-        document.getElementById('signup-username-error').style.display = 'block';
-        return;
-      }
-
-      db[identifier] = { password: pass, displayName: '', createdAt: new Date().toISOString(), lastLoginAt: new Date().toISOString(), loginCount: 1 };
-      saveUsersDatabase(db);
-
-      currentSession = identifier;
-      localStorage.setItem('current_session_user', identifier);
-
-      signupCard.style.display = 'none';
-      welcomeCard.style.display = 'block';
-    });
-
-    
-    document.getElementById('welcome-setup-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const nameVal = document.getElementById('setup-display-name').value.trim();
-      
-      const db = getUsersDatabase();
-      if(db[currentSession]) {
-        db[currentSession].displayName = nameVal;
-        saveUsersDatabase(db);
-      }
-
-      authOverlay.style.opacity = '0';
-      setTimeout(() => {
-        authOverlay.style.display = 'none';
-        initApplicationCore();
-      }, 400);
-    });
-
-    document.getElementById('login-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
-      const pass = document.getElementById('login-password').value;
-      
-      document.getElementById('login-error').style.display = 'none';
-      const db = getUsersDatabase();
-
-      // Demo-only admin gate: credentials in a static HTML file are visible to visitors.
-      // Never use this client-side check as production authentication.
-      if (identifier === 'admin' && pass === '@123nishu') {
-        localStorage.removeItem('current_session_user');
-        localStorage.setItem('admin_session', 'true');
-        showAdminPanel();
-        return;
-      }
-
-      if (db[identifier] && db[identifier].password === pass) {
-        db[identifier].lastLoginAt = new Date().toISOString();
-        db[identifier].loginCount = (db[identifier].loginCount || 0) + 1;
-        saveUsersDatabase(db);
-        currentSession = identifier;
-        localStorage.setItem('current_session_user', identifier);
-        
-        authOverlay.style.opacity = '0';
-        setTimeout(() => {
-          authOverlay.style.display = 'none';
-          initApplicationCore();
-        }, 400);
-      } else {
-        document.getElementById('login-error').style.display = 'block';
-      }
-    });
-
-    /* --- PREMIUM CART & ORDER TRANSACTION ENGINE --- */
+        /* --- PREMIUM CART & ORDER TRANSACTION ENGINE --- */
     class ClayCartEngine {
       constructor() {
         this.cartKey = currentSession ? `cart_${currentSession}` : 'cart_guest';
@@ -2912,61 +2681,18 @@ _Hi there, I’ve just placed an order request. Kindly review it and let me know
 
     function initApplicationCore() {
       appCartInstance = new ClayCartEngine();
-
-      if(currentSession) {
-        const db = getUsersDatabase();
-        if (db[currentSession]) {
-          const parsedDisplayTitle = db[currentSession].displayName || currentSession;
-          document.getElementById('nav-user-greeting').innerText = `Hi, ${parsedDisplayTitle}`;
-          document.getElementById('dropdown-display-name').innerText = parsedDisplayTitle;
-          document.getElementById('dropdown-username').innerText = `@${currentSession}`;
-          document.getElementById('hero-welcome-title').innerText = `Welcome, ${parsedDisplayTitle}! ✨`;
-          document.getElementById('form-name').value = parsedDisplayTitle;
-        }
-      }
     }
 
-    document.getElementById('admin-logout-btn').addEventListener('click', () => {
-      localStorage.removeItem('admin_session');
-      window.location.reload();
-    });
 
     window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('admin_session') === 'true') {
-        showAdminPanel();
-      }
       setTimeout(() => {
         const preloader = document.getElementById('preloader');
-        preloader.style.opacity = '0';
-        preloader.style.visibility = 'hidden';
+        if (preloader) {
+          preloader.style.opacity = '0';
+          preloader.style.visibility = 'hidden';
+        }
       }, 800);
-
-      if (localStorage.getItem('admin_session') === 'true') {
-        showAdminPanel();
-      } else if (currentSession) {
-        authOverlay.style.display = 'none';
-        initApplicationCore();
-      }
-    });
-
-    /* --- PROFILE INTERACTION HANDLERS --- */
-    const profileBtn = document.getElementById('profile-dropdown-btn');
-    const profileDropdown = document.getElementById('profile-dropdown-content');
-    
-    if(profileBtn) {
-      profileBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        profileDropdown.classList.toggle('show');
-      });
-    }
-
-    document.addEventListener('click', () => {
-      if(profileDropdown) profileDropdown.classList.remove('show');
-    });
-
-    document.getElementById('logout-btn').addEventListener('click', () => {
-      localStorage.removeItem('current_session_user');
-      window.location.reload();
+      initApplicationCore();
     });
 
     /* --- UI SCROLL AND SELECTION ENGINE --- */
