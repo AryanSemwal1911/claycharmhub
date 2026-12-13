@@ -2336,8 +2336,8 @@ function sendToWhatsApp(event) {
       return { id: idMatch ? idMatch[1] : title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title, image };
     }
     // Supabase configuration: replace these two placeholders with your project values.
-    const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
-    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const SUPABASE_URL = 'https://oticgzcylxjxpvsuzhbg.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_s7Yk8LHSydbt0eyoelKENA_lTPrISOR';
     const supabaseConfigured =
       SUPABASE_URL.startsWith('https://') &&
       !SUPABASE_URL.includes('YOUR_') &&
