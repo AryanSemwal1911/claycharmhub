@@ -2338,7 +2338,14 @@ function sendToWhatsApp(event) {
     // Supabase configuration: replace these two placeholders with your project values.
     const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
     const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseConfigured =
+      SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('YOUR_') &&
+      SUPABASE_ANON_KEY.length > 20 &&
+      !SUPABASE_ANON_KEY.includes('YOUR_');
+    const supabaseClient = supabaseConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
     let currentSession = null;
     const FEEDBACK_COOLDOWN_MS = 5 * 60 * 1000;
@@ -2366,6 +2373,10 @@ function sendToWhatsApp(event) {
     }
 
     async function renderPublicFeedback() {
+      if (!supabaseClient) {
+        feedbackList.innerHTML = '<p class="admin-empty">Feedback will be available once the website backend is connected.</p>';
+        return;
+      }
       feedbackList.innerHTML = '<p class="admin-empty">Loading feedback...</p>';
       const { data, error } = await supabaseClient
         .from('site_feedback')
@@ -2421,6 +2432,12 @@ function sendToWhatsApp(event) {
       feedbackSubmitButton.disabled = true;
       feedbackSubmitButton.textContent = 'Submitting...';
       feedbackStatus.textContent = '';
+
+      if (!supabaseClient) {
+        feedbackStatus.textContent = 'Feedback is not connected yet. Please try again later.';
+        updateFeedbackCooldownUI();
+        return;
+      }
 
       const honeypot = document.getElementById('feedback-website');
       const { error } = await supabaseClient.functions.invoke('submit-feedback', {
