@@ -26,4 +26,4 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          supabase functions deploy submit-feedback --project-ref oticgzcylxjxpvsuzhbg --no-verify-jwt
+          supabase functions deploy submit-feedback --project-ref oticgzcylxjxpvsuzhbg --no-verify-jwt --yes
