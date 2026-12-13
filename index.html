@@ -2182,6 +2182,7 @@
     </div>
     <div class="feedback-layout">
       <form class="feedback-form-card" id="public-feedback-form">
+        <input type="text" id="feedback-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0;">
         <h3>Write Your Feedback</h3>
         <input type="text" id="feedback-name" placeholder="Your name" maxlength="50" required>
         <textarea id="feedback-message" placeholder="Tell us about your experience..." maxlength="600" required></textarea>
@@ -2421,10 +2422,18 @@ function sendToWhatsApp(event) {
       feedbackSubmitButton.textContent = 'Submitting...';
       feedbackStatus.textContent = '';
 
-      const { error } = await supabaseClient.from('site_feedback').insert([{ name, message }]);
+      const honeypot = document.getElementById('feedback-website');
+      const { error } = await supabaseClient.functions.invoke('submit-feedback', {
+        body: { name, message, website: honeypot ? honeypot.value : '' }
+      });
       if (error) {
         console.error('Feedback submission failed:', error);
-        feedbackStatus.textContent = 'Could not submit feedback. Please try again.';
+        feedbackStatus.textContent = error.context && error.context.status === 429
+          ? 'Please wait 5 minutes between feedback submissions.'
+          : 'Could not submit feedback. Please try again.';
+        if (error.context && error.context.status === 429) {
+          localStorage.setItem(FEEDBACK_LAST_SUBMISSION_KEY, String(Date.now()));
+        }
         updateFeedbackCooldownUI();
         return;
       }
